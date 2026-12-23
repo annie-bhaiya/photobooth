@@ -1,0 +1,22 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+<Layout title="Photobooth" subtitle="Photography">
+  <section aria-label="Contact sheet">
+    <p class="label">First roll coming soon</p>
+    <div class="sheet" aria-hidden="true">
+      {["01","02","03"].map(frame => (
+        <div class="frame"><span class="label">{frame}</span></div>
+      ))}
+    </div>
+  </section>
+</Layout>
+<style>
+  .sheet {display:grid;grid-template-columns:3fr 2fr 3fr;gap:1vw;background:var(--ink);padding:1vw;margin-top:14px}
+  .frame {position:relative;aspect-ratio:3/2;background:radial-gradient(circle at 65% 45%,#aaa99e,#40403a);display:grid;place-items:center}
+  .frame:nth-child(2) {aspect-ratio:auto;background:linear-gradient(135deg,#363632,#aaa99e)}
+  .frame:last-child {background:linear-gradient(20deg,#292922 35%,#bab9ac 35%,#575752)}
+  .frame::after {content:"+";color:var(--paper);font:24px var(--font-mono)}
+  span {position:absolute;top:6px;left:8px;color:var(--signal);background:var(--ink);padding:2px 6px}
+  @media(max-width:640px) {.sheet {grid-template-columns:1fr;gap:8px;padding:8px}.frame:nth-child(2) {aspect-ratio:4/5}}
+</style>
